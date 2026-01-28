@@ -521,6 +521,7 @@ If you encounter additional edge cases or have improvements to this guide, pleas
 
 - [Barrier GitHub Repository](https://github.com/debauchee/barrier)
 - [Barrier Official Documentation](https://github.com/debauchee/barrier/wiki)
+- [Technical Analysis: Forced SSL/TLS Negotiation](TECHNICAL-ANALYSIS.md) - Deep dive into root causes and architectural analysis
 
 ---
 

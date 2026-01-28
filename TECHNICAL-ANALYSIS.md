@@ -1,4 +1,4 @@
-# Forced SSL/TLS Negotiation in Barrier Despite Disabled Encryption
+# Troubleshooting SSL/TLS Negotiation When Encryption Is Disabled
 ## Technical Analysis and Mitigation
 
 **Document Version:** 1.0  
@@ -9,7 +9,20 @@
 
 ## Abstract
 
-This document analyzes a class of SSL/TLS enforcement behavior in Barrier keyboard/video/mouse (KVM) software where cryptographic negotiation occurs despite explicit user configuration disabling encryption. The issue manifests primarily in heterogeneous computing environments combining x86_64 and ARM64 architectures with OpenSSL 3.x libraries. We present diagnostic methodology, root cause analysis, and deterministic mitigation strategies through direct binary invocation.
+This document analyzes cases where Barrier attempts SSL/TLS negotiation despite encryption being disabled. The issue primarily affects heterogeneous environments combining x86_64 and ARM64 systems using OpenSSL 3.x. Diagnostic steps and deterministic mitigation strategies using direct daemon invocation are provided.
+
+---
+
+## Quick Resolution Summary
+
+**If you just need to fix the issue:**
+
+1. **Kill all Barrier processes** on both systems
+2. **Use `barriers.exe` on Windows** with `--disable-crypto` flag
+3. **Use `barrierc` on Linux** (not the `barrier` wrapper binary)
+4. **Do not rely on GUI encryption settings** - use explicit command-line flags
+
+See [Section 5: Mitigation Strategy](#5-mitigation-strategy) for detailed steps.
 
 ---
 
@@ -274,7 +287,7 @@ If plaintext operation is required:
 
 ---
 
-## 8. Scope and Limitations
+## 8. Scope and Limitations (Advanced Analysis)
 
 ### 8.1 Unaffected Configurations
 
@@ -296,7 +309,7 @@ For environments where plaintext operation is unacceptable:
 
 ---
 
-## 9. Root Cause Analysis
+## 9. Root Cause Analysis (Advanced)
 
 ### 9.1 Configuration Propagation Failure
 
@@ -318,7 +331,7 @@ ARM64 systems with OpenSSL 3.x demonstrate higher failure rates, suggesting arch
 
 ## 10. Conclusions
 
-GUI-based encryption configuration in Barrier exhibits non-deterministic behavior in heterogeneous computing environments. Direct daemon invocation with explicit command-line flags provides a deterministic alternative that bypasses configuration propagation failures.
+In certain environments, GUI-based encryption configuration in Barrier may exhibit non-deterministic behavior in heterogeneous computing environments. Direct daemon invocation with explicit command-line flags provides a deterministic alternative that bypasses configuration propagation failures.
 
 The `barriers.exe` and `barrierc` binary pair, when invoked with `--disable-crypto` flags and manual configuration files, eliminates the state ambiguity introduced by wrapper binaries and GUI-based configuration mechanisms.
 
